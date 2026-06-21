@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Affordability & Buyer Lead Magnet</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        /* Smooth fade-in animation for the modal */
+        .modal-enter {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        .modal-enter-active {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 300ms ease-out, transform 300ms ease-out;
+        }
+        /* Custom scrollbar for a polished feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <!-- 1. HEADER: Professional Branding -->
+    <header class="bg-white shadow-sm border-b border-slate-200 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <!-- House Icon -->
+                <div class="bg-blue-950 p-2 rounded-lg text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-blue-950 tracking-tight leading-none">Premier Agent Suite</h1>
+                    <span class="text-xs text-slate-500 font-medium uppercase tracking-wider">Client Success Tools</span>
+                </div>
+            </div>
+            <!-- Agent Contact Placeholder -->
+            <a href="#" class="hidden sm:flex items-center text-sm font-semibold text-blue-950 hover:text-emerald-600 transition">
+                Contact Agent &rarr;
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 py-12 w-full">
+        
+        <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-blue-950 mb-4">Discover Your True Buying Power</h2>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                Use our lender-grade calculator to see exactly how much home you can afford before you start touring.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- 2. LEFT COLUMN: INPUTS (Span 7) -->
+            <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                    <h3 class="text-xl font-bold text-blue-950">Financial Profile</h3>
+                    <span class="bg-blue-50 text-blue-800 text-xs font-bold px-3 py-1 rounded-full">Step 1</span>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Income & Debts Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Annual Household Income</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-3.5 text-slate-400 font-medium">$</span>
+                                <input type="number" id="income" value="120000" class="input-trigger w-full pl-8 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-950 focus:border-transparent outline-none transition font-medium text-slate-900" placeholder="0">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Monthly Debts</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-3.5 text-slate-400 font-medium">$</span>
+                                <input type="number" id="debts" value="500" class="input-trigger w-full pl-8 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-950 focus:border-transparent outline-none transition font-medium text-slate-900" placeholder="Cards, loans...">
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Total monthly payments (credit cards, auto, etc)</p>
+                        </div>
+                    </div>
+
+                    <!-- Down Payment & Rate Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Saved Down Payment</label>
+                            <div class="relative">
+                                <span class="absolute left-3 top-3.5 text-slate-400 font-medium">$</span>
+                                <input type="number" id="downpayment" value="30000" class="input-trigger w-full pl-8 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-950 focus:border-transparent outline-none transition font-medium text-slate-900" placeholder="0">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Interest Rate (%)</label>
+                            <div class="relative">
+                                <input type="number" id="rate" value="6.5" step="0.1" class="input-trigger w-full pl-4 pr-8 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-950 focus:border-transparent outline-none transition font-medium text-slate-900">
+                                <span class="absolute right-4 top-3.5 text-slate-400 font-medium">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loan Term -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Mortgage Term</label>
+                        <div class="relative">
+                            <select id="term" class="input-trigger w-full pl-4 pr-10 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-950 focus:border-transparent outline-none transition font-medium text-slate-900 appearance-none bg-white">
+                                <option value="30">30-Year Fixed (Standard)</option>
+                                <option value="15">15-Year Fixed (Aggressive)</option>
+                            </select>
+                            <div class="absolute right-4 top-4 pointer-events-none text-slate-500">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="calculateBtn" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-bold text-lg py-4 rounded-xl shadow-lg shadow-blue-900/30 transition transform active:scale-[0.98] mt-4">
+                        Calculate My Buying Power
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. RIGHT COLUMN: RESULTS & LEAD MAGNET (Span 5) -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- Results Card -->
+                <div class="bg-blue-950 text-white p-8 rounded-2xl shadow-xl relative overflow-hidden">
+                    <!-- Decorative Background Element -->
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-emerald-500 rounded-full opacity-10 blur-3xl"></div>
+                    
+                    <div class="relative z-10">
+                        <p class="text-blue-200 text-xs font-bold uppercase tracking-wider mb-2">Your Maximum Home Budget</p>
+                        <h2 id="maxBudgetDisplay" class="text-4xl sm:text-5xl font-black tracking-tight mb-8">$0</h2>
+                        
+                        <div class="space-y-4 border-t border-blue-800/50 pt-6">
+                            <div class="flex justify-between items-end">
+                                <span class="text-blue-300 text-sm">Monthly Housing Limit <br><span class="text-[10px] opacity-70">(28% of Income)</span></span>
+                                <span id="monthlyLimitDisplay" class="font-bold text-xl">$0</span>
+                            </div>
+                            <div class="flex justify-between items-end">
+                                <span class="text-blue-300 text-sm">Est. Mortgage Payment <br><span class="text-[10px] opacity-70">(Principal + Interest)</span></span>
+                                <span id="monthlyPIDisplay" class="font-bold text-xl">$0</span>
+                            </div>
+                            <div class="flex justify-between items-end">
+                                <span class="text-blue-300 text-sm">Cash Down Payment</span>
+                                <span id="downPaymentDisplay" class="font-bold text-white">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. LEAD MAGNET CAPTURE -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 text-center">
+                    <div class="inline-block bg-emerald-100 text-emerald-800 p-2 rounded-full mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-blue-950 mb-1">Get Your Pre-Approval Blueprint</h3>
+                    <p class="text-sm text-slate-500 mb-5">Send this calculation profile to our lending team for a formal review.</p>
+                    
+                    <form id="leadForm" class="space-y-3">
+                        <input type="text" required class="block w-full px-4 py-3 border border-slate-200 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition" placeholder="Full Name">
+                        <input type="email" required class="block w-full px-4 py-3 border border-slate-200 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition" placeholder="Email Address">
+                        <input type="tel" required class="block w-full px-4 py-3 border border-slate-200 rounded-lg text-sm bg-slate-50 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-transparent outline-none transition" placeholder="Phone Number">
+                        
+                        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3.5 px-4 rounded-lg text-sm transition shadow-md shadow-emerald-500/20 cursor-pointer uppercase tracking-wide">
+                            Send Blueprint to Agent
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-8 text-slate-400 text-sm">
+        <p>&copy; 2026 Premier Agent Suite. All rights reserved.</p>
+    </footer>
+
+    <!-- SUCCESS MODAL (Hidden by default) -->
+    <div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm hidden transition-opacity opacity-0">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full mx-4 text-center transform scale-95 transition-transform duration-300">
+            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-6">
+                <svg class="h-8 w-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-2">Profile Sent!</h3>
+            <p class="text-slate-500 mb-6">Your agent has received your affordability blueprint and will contact you shortly.</p>
+            <button onclick="closeModal()" class="w-full inline-flex justify-center rounded-xl border border-transparent shadow-sm px-4 py-3 bg-blue-950 text-base font-medium text-white hover:bg-blue-900 focus:outline-none sm:text-sm">
+                Close Window
+            </button>
+        </div>
+    </div>
+
+    <!-- 5. LOGIC ENGINE -->
+    <script>
+        // --- Core Calculation Logic ---
+        function calculate() {
+            // 1. Gather Inputs
+            const annualIncome = parseFloat(document.getElementById('income').value) || 0;
+            const monthlyDebts = parseFloat(document.getElementById('debts').value) || 0;
+            const downPayment = parseFloat(document.getElementById('downpayment').value) || 0;
+            const interestRate = parseFloat(document.getElementById('rate').value) || 0;
+            const loanTermYears = parseInt(document.getElementById('term').value) || 30;
+
+            // 2. Base Math
+            const grossMonthlyIncome = annualIncome / 12;
+            
+            // 3. The 28/36 Rule
+            const frontEndLimit = grossMonthlyIncome * 0.28; // Max for housing only
+            const backEndLimit = (grossMonthlyIncome * 0.36) - monthlyDebts; // Max for housing + debts
+            
+            // The bank will only lend based on the LOWER of the two numbers
+            let maxAllowablePayment = Math.min(frontEndLimit, backEndLimit);
+            if (maxAllowablePayment < 0) maxAllowablePayment = 0;
+
+            // 4. Mortgage Calculation (PV Formula)
+            // P = L[c(1 + c)^n]/[(1 + c)^n - 1] 
+            // Reversed to find L (Loan Amount) -> L = P / [ ... ]
+            
+            let affordableLoanAmount = 0;
+            const monthlyRate = (interestRate / 100) / 12;
+            const totalPayments = loanTermYears * 12;
+
+            if (maxAllowablePayment > 0) {
+                if (interestRate === 0) {
+                    // Simple division if 0% interest (rare but possible edge case)
+                    affordableLoanAmount = maxAllowablePayment * totalPayments;
+                } else {
+                    const compoundFactor = Math.pow(1 + monthlyRate, totalPayments);
+                    const numerator = monthlyRate * compoundFactor;
+                    const denominator = compoundFactor - 1;
+                    affordableLoanAmount = maxAllowablePayment / (numerator / denominator);
+                }
+            }
+
+            // 5. Total Budget
+            const totalHomeBudget = affordableLoanAmount + downPayment;
+
+            // 6. Update UI
+            updateText('maxBudgetDisplay', totalHomeBudget);
+            updateText('monthlyLimitDisplay', maxAllowablePayment, true); // Add /mo
+            updateText('monthlyPIDisplay', maxAllowablePayment, true); // Add /mo
+            updateText('downPaymentDisplay', downPayment);
+        }
+
+        // Helper to format currency
+        function updateText(elementId, value, isMonthly = false) {
+            const formatted = '$' + Math.round(value).toLocaleString('en-US');
+            const suffix = isMonthly ? ' / mo' : '';
+            const el = document.getElementById(elementId);
+            
+            // Simple animation effect on change
+            el.style.opacity = '0.5';
+            setTimeout(() => {
+                el.innerText = formatted + suffix;
+                el.style.opacity = '1';
+            }, 150);
+        }
+
+        // --- Event Listeners ---
+        // Auto-calculate when any input changes
+        const inputs = document.querySelectorAll('.input-trigger');
+        inputs.forEach(input => {
+            input.addEventListener('input', calculate);
+            input.addEventListener('change', calculate);
+        });
+
+        // Button click
+        document.getElementById('calculateBtn').addEventListener('click', calculate);
+
+        // --- Modal Logic ---
+        const modal = document.getElementById('successModal');
+        const form = document.getElementById('leadForm');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Stop page reload
+            
+            // Show Modal
+            modal.classList.remove('hidden');
+            // Small delay to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('scale-95');
+                modal.querySelector('div').classList.add('scale-100');
+            }, 10);
+        });
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.remove('scale-100');
+            modal.querySelector('div').classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                form.reset(); // Clear form inputs
+            }, 300);
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', calculate);
+    </script>
+</body>
+</html>
